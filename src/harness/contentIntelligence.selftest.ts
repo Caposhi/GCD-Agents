@@ -13719,15 +13719,18 @@ async function run(): Promise<void> {
     // contentCalendar.ts and daily.ts — S8.6's own bytes were 322943ad…; 2026-11-11: text-free publication images
     // declared orchestrator.ts, imageQc.ts, dryrun.ts and models.ts — the pin before it was aa460d35…; 2026-11-13, its fix
     // round 1, re-declared models.ts and orchestrator.ts for the Ideogram enable_prompt_expansion rename — the pin before
-    // it was e0f770c4…; 2026-11-25, the brief-wording change re-declared contentCalendar.ts for the owner corrections of
-    // 2026-11-24 — the pin before it was 92df43ad…; 2026-11-28, its fix round 1, re-declared contentCalendar.ts for the
-    // brand-ollie wording and the Bosch Certified exception comment — the pin before it was 1b065930…).
-    const S86_MANIFEST_SHA256 = "c480390cb50958e79a386fd331af55a54dfe53bfb45626b44dcc644632f559bb";
+    // it was e0f770c4…; then two declared edits on parallel branches from the pin 92df43ad…: 2026-11-25, the brief-wording
+    // change (PR #147) re-declared contentCalendar.ts for the owner corrections of 2026-11-24, and its fix round 1
+    // (2026-11-28) re-declared it for the brand-ollie wording and the Bosch Certified exception comment — that branch's pin
+    // was c480390c…; 2026-11-25, the image badge guard (PR #148) re-declared orchestrator.ts and models.ts, and its fix
+    // round 1 (2026-11-28) re-declared orchestrator.ts — that branch's pin was d870dd2e…; PR #148's fix round 2 merged
+    // main (carrying #147) into the image badge guard, and this pin is the merged manifest's own sha256).
+    const S86_MANIFEST_SHA256 = "16632aa059cf892ab6072b52cf531c31cd0d04f4eae179b56dc05e52c01962b2";
     const S86_FILES = [
       "src/harness/contentRun/legalReview.ts", "agents/legal-review.md", "skills/legal-risk/SKILL.md",
       "studio/migrations/0005_studio_legal_review.sql",
     ];
-    check("LR12. the live-path manifest is byte-identical to its pin (sha256 c480390c…: main's at the S8.6 base plus the declared image-fix, posting-cadence and text-free-image edits, the latter's prompt-expansion rename, and the brief-wording edit with its fix round 1), every module it "
+    check("LR12. the live-path manifest is byte-identical to its pin (sha256 16632aa0…: main's at the S8.6 base plus the declared image-fix, posting-cadence and text-free-image edits, the latter's prompt-expansion rename, the brief-wording edit with its fix round 1, and the image badge guard with its fix round 1), every module it "
       + "pins is byte-identical to its pin — payloadContract.ts, registry.ts and modelPolicy.ts among them — and no S8.6 "
       + "file is live-loaded",
       createHash("sha256").update(readFileSync(resolve(REPO_ROOT, LIVE_PATH_MANIFEST))).digest("hex") === S86_MANIFEST_SHA256
